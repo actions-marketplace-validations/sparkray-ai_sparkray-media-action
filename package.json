@@ -1,0 +1,23 @@
+{
+  "name": "sparkray-media-action",
+  "version": "0.1.0",
+  "description": "GitHub Action to generate AI images, video, and audio in CI via SparkRay API with transparent USD quotes and budget guards",
+  "type": "module",
+  "license": "MIT",
+  "author": "SparkRay <engineering@sparkray.ai>",
+  "homepage": "https://sparkray.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparkray-ai/sparkray-media-action.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sparkray-ai/sparkray-media-action/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "node --check src/index.js src/client.js src/money.js test/action.test.js"
+  }
+}

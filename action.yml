@@ -1,0 +1,66 @@
+name: "SparkRay Media Generation"
+description: "Generate AI images, video, and audio in CI via SparkRay API with free USD quotes and spend-cap guards."
+author: "SparkRay"
+branding:
+  icon: "zap"
+  color: "orange"
+
+inputs:
+  api_key:
+    description: "SparkRay API key (sk-sr-...). Pass via GitHub Actions secrets."
+    required: true
+  model:
+    description: "Callable SparkRay model ID (e.g. flux/schnell, kling/2.5)."
+    required: true
+  prompt:
+    description: "Optional prompt text merged into input.prompt when not already set in input_json."
+    required: false
+  input_json:
+    description: "JSON object of model-specific input fields merged with prompt."
+    required: false
+    default: "{}"
+  max_cost_usd:
+    description: "Optional maximum USD spend ceiling (decimal string, e.g. 0.25). Fails closed before task creation if the quoted worst-case exceeds this limit."
+    required: false
+  dry_run:
+    description: "When true, fetches the free USD quote and checks max_cost_usd without creating a paid task."
+    required: false
+    default: "false"
+  output_path:
+    description: "Optional local file path or directory to download generated media outputs."
+    required: false
+  base_url:
+    description: "SparkRay API origin (HTTPS required; HTTP allowed only for loopback/internal testing)."
+    required: false
+    default: "https://api.sparkray.ai"
+  timeout_seconds:
+    description: "Maximum seconds to wait for the task to reach a terminal state."
+    required: false
+    default: "600"
+  poll_interval_seconds:
+    description: "Initial polling interval in seconds (backs off cleanly up to 20s and honors server poll hints)."
+    required: false
+    default: "2"
+  idempotency_key:
+    description: "Optional idempotency key for safe task-creation retries (auto-generated UUID v4 if omitted)."
+    required: false
+
+outputs:
+  task_id:
+    description: "SparkRay task ID (empty when dry_run is true)."
+  status:
+    description: "Final task state (succeeded) or quoted when dry_run is true."
+  url:
+    description: "Primary generated output URL (short-lived signed URL when available)."
+  urls_json:
+    description: "JSON array of all output URLs returned by the task."
+  local_path:
+    description: "Local filesystem path of the primary downloaded file when output_path is set."
+  cost_usd:
+    description: "Final settled USD cost (or reserved cost if settlement is still pending)."
+  estimated_cost_usd:
+    description: "Free USD quote amount from POST /api/v1/jobs/quote."
+
+runs:
+  using: "node24"
+  main: "src/index.js"
